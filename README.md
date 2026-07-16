@@ -5,9 +5,9 @@
 </p>
 
 <h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">RuoYi-fast-cms </h1>
-<h4 align="center">基于RuoYi-fast v4.8.1开发的轻量级Java网站内容管理系统</h4>
+<h4 align="center">基于RuoYi-fast v4.8.3开发的轻量级Java网站内容管理系统</h4>
 <p align="center">
-	<a href="https://github.com/yangzongzhuan/RuoYi-fast"><img src="https://img.shields.io/badge/RuoYi-v4.8.1-brightgreen.svg"></a>
+	<a href="https://github.com/yangzongzhuan/RuoYi-fast"><img src="https://img.shields.io/badge/RuoYi-v4.8.3-brightgreen.svg"></a>
 	<a href="https://github.com/yangzongzhuan/RuoYi-fast?tab=MIT-1-ov-file#readme"><img src="https://img.shields.io/github/license/mashape/apistatus.svg"></a>
 </p>
 
@@ -22,6 +22,7 @@
 * Maven >= 3.0
 
 ## 升级日志
+* 2026-07-15：同步官方最新版本，升级至v4.8.3
 * 2025-09-30：同步官方最新版本，升级至v4.8.1
 * 2024-12-22：期待已久的手机端模板发布
 * 2024-12-02：升级和优化PC端模版
@@ -77,7 +78,7 @@
 ## 安装步骤
 1、git 拉取源码；
 ```agsl
-git clone https://gitee.com/y_project/RuoYi-fast-cms.git
+git clone https://github.com/huangxing2010/RuoYi-fast-cms.git
 ```
 2、导入 idea , 配置 maven 自动下载依赖；
 
