@@ -6,7 +6,6 @@ import org.apache.shiro.subject.Subject;
 import org.apache.shiro.subject.PrincipalCollection;
 import org.apache.shiro.subject.SimplePrincipalCollection;
 import com.ruoyi.common.utils.StringUtils;
-import com.ruoyi.common.utils.bean.BeanUtils;
 import com.ruoyi.project.system.user.domain.User;
 
 /**
@@ -33,14 +32,12 @@ public class ShiroUtils
 
     public static User getSysUser()
     {
-        User user = null;
         Object obj = getSubject().getPrincipal();
         if (StringUtils.isNotNull(obj))
         {
-            user = new User();
-            BeanUtils.copyBeanProp(user, obj);
+            return (User) obj;
         }
-        return user;
+        return null;
     }
 
     public static void setSysUser(User user)
@@ -71,5 +68,26 @@ public class ShiroUtils
     public static String getSessionId()
     {
         return String.valueOf(getSubject().getSession().getId());
+    }
+
+    /**
+     * 是否为管理员
+     * 
+     * @return 结果
+     */
+    public static boolean isAdmin()
+    {
+        return isAdmin(getUserId());
+    }
+
+    /**
+     * 是否为管理员
+     * 
+     * @param userId 用户ID
+     * @return 结果
+     */
+    public static boolean isAdmin(Long userId)
+    {
+        return userId != null && 1L == userId;
     }
 }

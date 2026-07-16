@@ -17,7 +17,6 @@ import com.ruoyi.framework.web.domain.Ztree;
 import com.ruoyi.project.system.dept.domain.Dept;
 import com.ruoyi.project.system.dept.mapper.DeptMapper;
 import com.ruoyi.project.system.role.domain.Role;
-import com.ruoyi.project.system.user.domain.User;
 
 /**
  * 部门管理 服务实现
@@ -335,7 +334,7 @@ public class DeptServiceImpl implements IDeptService
     @Override
     public void checkDeptDataScope(Long deptId)
     {
-        if (!User.isAdmin(ShiroUtils.getUserId()) && StringUtils.isNotNull(deptId))
+        if (!ShiroUtils.isAdmin() && StringUtils.isNotNull(deptId))
         {
             Dept dept = new Dept();
             dept.setDeptId(deptId);
@@ -344,6 +343,32 @@ public class DeptServiceImpl implements IDeptService
             {
                 throw new ServiceException("没有权限访问部门数据！");
             }
+        }
+    }
+
+    /**
+     * 保存部门排序
+     *
+     * @param deptIds 部门ID数组
+     * @param orderNums 排序数组
+     */
+    @Override
+    @Transactional
+    public void updateDeptSort(String[] deptIds, String[] orderNums)
+    {
+        try
+        {
+            for (int i = 0; i < deptIds.length; i++)
+            {
+                Dept dept = new Dept();
+                dept.setDeptId(Convert.toLong(deptIds[i]));
+                dept.setOrderNum(Convert.toInt(orderNums[i]));
+                deptMapper.updateDeptSort(dept);
+            }
+        }
+        catch (Exception e)
+        {
+            throw new ServiceException("保存排序异常，请联系管理员");
         }
     }
 }
